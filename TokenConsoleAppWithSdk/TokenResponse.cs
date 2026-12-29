@@ -1,17 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Text.Json.Serialization;
 
-namespace TokenConsoleAppWithSdk
-{
-    public class TokenResponse
-    {
-        public string? AccessToken { get; set; }
+namespace TokenConsoleAppWithSdk;
 
-        public string? Scope { get; set; }
+public record TokenResponse(
+    [property: JsonPropertyName("access_token")] string? AccessToken,
+    [property: JsonPropertyName("scope")] string? Scope,
+    [property: JsonPropertyName("token_type")] string? TokenType,
+    [property: JsonPropertyName("expires_in")] int ExpiresIn);
 
-        public string? TokenType { get; set; }
+public record DiscoveryDocument(
+    [property: JsonPropertyName("issuer")] string? Issuer,
+    [property: JsonPropertyName("token_endpoint")] string? TokenEndpoint);
 
-        public int ExpiresIn { get; set; }
-    }
-}
+// Refit reads JSON without reflection, so every type it handles is listed here.
+[JsonSerializable(typeof(TokenResponse))]
+[JsonSerializable(typeof(DiscoveryDocument))]
+[JsonSerializable(typeof(Dictionary<string, string>))]
+public partial class AuthJsonContext : JsonSerializerContext;

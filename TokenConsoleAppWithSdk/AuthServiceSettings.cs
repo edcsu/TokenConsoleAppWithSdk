@@ -1,17 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+namespace TokenConsoleAppWithSdk;
 
-namespace TokenConsoleAppWithSdk
+public record AuthServiceSettings
 {
-    public class AuthServiceSettings
-    {
-        public const string ConfigurationName = "Authentication";
+    public const string ConfigurationName = "Authentication";
 
-        public string? Authority { get; set; }
-        public string? ApiName { get; set; }
-        public string? ClientId { get; set; }
-        public string? ClientSecret { get; set; }
-        public string? AccessScope { get; set; }
-    }
+    public string? Authority { get; init; }
+    public string? ApiName { get; init; }
+    public string? ClientId { get; init; }
+    public string? ClientSecret { get; init; }
+    public string? AccessScope { get; init; }
 }
